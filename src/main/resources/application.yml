@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: snowflake-id-generator
+
+server:
+  port: 8080
+  # Enable response compression
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 1024
+
+# Snowflake ID Generator Configuration
+snowflake:
+  # Datacenter ID (0-31) - Set based on your datacenter
+  datacenter-id: ${DATACENTER_ID:0}
+  # Machine ID (0-31) - Set based on your machine/instance
+  machine-id: ${MACHINE_ID:0}
+
+# Actuator endpoints for health checks and monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.idgenerator: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Application info for actuator
+info:
+  app:
+    name: Snowflake ID Generator
+    description: Highly scalable distributed unique ID generator
+    version: 1.0.0
+  snowflake:
+    bits:
+      timestamp: 41
+      datacenter: 5
+      machine: 5
+      sequence: 12
+    max-ids-per-ms: 4096
+    epoch: 2010-11-04T01:42:54.657Z
